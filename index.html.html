@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e8b9c7">
+<meta name="description" content="Kampusin - direktori kebutuhan mahasiswa di Kota Palu, Sulawesi Tengah. Cari tempat makan, kos, fotokopi, printing, dan laundry.">
+<title>Kampusin — Teman Mahasiswa Palu</title>
+<style>
+:root{--ink:#493943;--muted:#887985;--cream:#fff8fa;--yellow:#e8b9c7;--orange:#bd8298;--line:#f0e1e7;--white:#fff;--green:#78958a;--shadow:0 12px 35px rgba(105,70,88,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,250,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(240,225,231,.85)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);font-weight:900;font-size:22px;letter-spacing:-.8px}.brand-mark{width:40px;height:40px;border-radius:14px;background:var(--yellow);display:grid;place-items:center;font-size:21px;box-shadow:0 5px 14px #ffc65c55}.navlinks{display:flex;gap:7px;align-items:center}.navlinks button{border:0;background:transparent;padding:10px 13px;border-radius:12px;color:#59606d;font-weight:700}.navlinks button:hover,.navlinks button.active{background:#f8e5eb;color:#98677a}.nav-cta{border:0;background:var(--ink);color:#fff;border-radius:13px;padding:11px 16px;font-weight:800}
+.hero{padding:54px 0 35px}.hero-wrap{background:linear-gradient(115deg,#f4dce4,#fff0f4 55%,#e9c5d1);border-radius:30px;padding:44px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:28px;overflow:hidden;position:relative}.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#fff9;border:1px solid #fff;padding:8px 12px;border-radius:99px;font-size:12px;font-weight:800;color:#98601d}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-2.5px;margin:18px 0 14px;max-width:650px}.hero h1 span{color:#a96883}.hero p{color:#887985;line-height:1.7;max-width:560px;margin:0 0 24px}.searchbar{display:flex;gap:8px;background:#fff;padding:8px;border-radius:17px;max-width:560px;box-shadow:0 10px 28px #a9688318}.searchbar input{border:0;outline:0;flex:1;min-width:0;padding:10px 12px;color:var(--ink)}.searchbar button{border:0;background:var(--orange);color:white;padding:12px 18px;border-radius:12px;font-weight:800}.hero-art{min-height:240px;display:grid;place-items:center;position:relative}.hero-circle{width:260px;height:260px;border-radius:50%;background:#e8bdcb;display:grid;place-items:center;font-size:120px;box-shadow:inset -15px -15px 0 #c58da355,0 20px 40px #a9688320}.float-tag{position:absolute;background:#fff;border-radius:15px;padding:11px 14px;box-shadow:var(--shadow);font-size:12px;font-weight:800}.tag-one{top:18px;left:0}.tag-two{bottom:20px;right:0}
+.section{padding:24px 0 34px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}.section-head h2{font-size:26px;letter-spacing:-.8px;margin:0 0 5px}.section-head p{margin:0;color:var(--muted);font-size:14px}.text-link{border:0;background:none;color:#a96883;font-weight:800;padding:8px}
+.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.category-card{border:1px solid var(--line);background:#fff;border-radius:20px;padding:20px 14px;text-align:center;box-shadow:0 5px 20px #342a1607;transition:.2s}.category-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#dfb4c2}.category-icon{width:58px;height:58px;border-radius:18px;background:#f8e5eb;display:grid;place-items:center;font-size:29px;margin:0 auto 12px}.category-card strong{display:block;font-size:14px}.category-card small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 20px}.filter{border:1px solid var(--line);background:#fff;color:#69707b;padding:9px 14px;border-radius:99px;font-size:13px;font-weight:750}.filter.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.place-card{border:1px solid var(--line);background:#fff;border-radius:21px;overflow:hidden;box-shadow:0 5px 18px #342a1607;transition:.2s;cursor:pointer}.place-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.place-image{height:166px;position:relative;overflow:hidden;background:linear-gradient(135deg,#f2dce4,#d9afbf);display:grid;place-items:center}.place-image img{width:100%;height:100%;object-fit:cover;display:block}.place-emoji{font-size:65px;filter:drop-shadow(0 6px 5px #8b5b2522)}.place-label{position:absolute;left:13px;top:13px;background:#ffffffeb;border-radius:99px;padding:6px 10px;font-size:10px;font-weight:850;color:#916779}.place-body{padding:16px}.place-body h3{margin:0 0 7px;font-size:17px;letter-spacing:-.3px}.place-address{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px}.place-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #f2eee6;font-size:12px}.price{font-weight:850;color:#a96883}.open-detail{border:0;background:#f8e5eb;color:#98677a;padding:8px 11px;border-radius:10px;font-size:11px;font-weight:850}
+.empty{display:none;text-align:center;padding:45px 20px;border:1px dashed #e4d8c5;border-radius:20px;color:var(--muted);background:#fff}
+.info-strip{margin:26px 0 48px;background:#594653;color:white;border-radius:23px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.info-strip h3{margin:0 0 5px;font-size:19px}.info-strip p{margin:0;color:#eadde3;font-size:13px;line-height:1.5}.info-strip a{color:#594653;background:#e8bdcb;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:850;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--muted);font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.detail-view{display:none;min-height:80vh;padding:30px 0 60px}.detail-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.back-btn{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:12px;font-weight:800;color:#555}.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:#fff;border:1px solid var(--line);border-radius:27px;padding:22px;box-shadow:var(--shadow)}.detail-photo{min-height:360px;border-radius:20px;background:linear-gradient(135deg,#f2dce4,#d9afbf);display:grid;place-items:center;overflow:hidden}.detail-photo img{width:100%;height:100%;min-height:360px;object-fit:cover}.detail-photo .place-emoji{font-size:115px}.detail-content{padding:15px 12px}.detail-category{display:inline-block;background:#f8e5eb;color:#98677a;padding:7px 11px;border-radius:99px;font-size:11px;font-weight:850}.detail-content h1{font-size:34px;line-height:1.1;letter-spacing:-1.2px;margin:16px 0 10px}.detail-desc{color:var(--muted);line-height:1.7;font-size:14px}.detail-list{margin:22px 0;display:grid;gap:14px}.detail-row{display:grid;grid-template-columns:95px 1fr;gap:12px;font-size:13px;line-height:1.5}.detail-row b{color:#555}.detail-row span{color:#6f7681}.detail-actions{display:flex;gap:9px;flex-wrap:wrap}.action-btn{border:0;background:var(--ink);color:white;text-decoration:none;padding:12px 16px;border-radius:12px;font-weight:800;font-size:13px}.action-btn.secondary{background:#f8e5eb;color:#98677a}.notice{margin-top:18px;padding:12px 14px;border-radius:12px;background:#fbf2f5;color:#887985;font-size:11px;line-height:1.6}
+#homeView{display:block}
+@media(max-width:850px){.navlinks{display:none}.hero-wrap{grid-template-columns:1fr;padding:30px}.hero-art{min-height:190px}.hero-circle{width:190px;height:190px;font-size:90px}.category-grid{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.detail-layout{grid-template-columns:1fr}.detail-photo{min-height:260px}.detail-photo img{min-height:260px}}
+@media(max-width:560px){.shell{padding:0 15px}.nav{height:66px}.hero{padding-top:24px}.hero-wrap{padding:24px 19px;border-radius:22px}.hero h1{letter-spacing:-1.5px}.hero-art{min-height:155px}.hero-circle{width:150px;height:150px;font-size:72px}.tag-one{left:2px;top:4px}.tag-two{right:2px;bottom:0}.category-grid{grid-template-columns:repeat(2,1fr);gap:10px}.category-card{padding:16px 8px}.cards{grid-template-columns:1fr}.place-image{height:185px}.section-head{align-items:start}.section-head h2{font-size:22px}.info-strip{align-items:flex-start;flex-direction:column;padding:22px}.detail-layout{padding:12px}.detail-content{padding:12px 5px}.detail-content h1{font-size:28px}.detail-row{grid-template-columns:82px 1fr}}
+
+/* Chatbot Kampusin */
+.chat-launcher{position:fixed;right:22px;bottom:22px;z-index:50;border:0;border-radius:999px;background:#98677a;color:#fff;padding:14px 19px;font-weight:850;box-shadow:0 10px 28px #6d435533}
+.chat-panel{position:fixed;right:22px;bottom:86px;z-index:51;width:min(370px,calc(100vw - 28px));height:490px;max-height:calc(100vh - 115px);background:#fff;border:1px solid #ead6df;border-radius:22px;box-shadow:0 18px 55px #49394333;display:none;overflow:hidden;flex-direction:column}
+.chat-panel.open{display:flex}.chat-head{background:linear-gradient(120deg,#e8b9c7,#bd8298);color:#493943;padding:15px 17px;display:flex;align-items:center;justify-content:space-between}
+.chat-head strong{display:block}.chat-head small{font-size:11px}.chat-close{border:0;background:#ffffff88;border-radius:9px;padding:6px 10px;color:#493943}
+.chat-messages{padding:14px;overflow-y:auto;flex:1;background:#fff9fb;display:flex;flex-direction:column;gap:10px}
+.chat-bubble{max-width:91%;padding:10px 12px;border-radius:15px;font-size:13px;line-height:1.55;white-space:pre-line}
+.chat-bubble.bot{align-self:flex-start;background:#f7e8ee;color:#493943;border-bottom-left-radius:5px}
+.chat-bubble.user{align-self:flex-end;background:#98677a;color:#fff;border-bottom-right-radius:5px}
+.chat-suggestions{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 10px;background:#fff9fb}
+.chat-suggestions button{border:1px solid #e8cbd6;background:#fff;color:#98677a;border-radius:99px;padding:7px 10px;font-size:11px;font-weight:750}
+.chat-form{display:flex;gap:7px;padding:11px;border-top:1px solid #f0e1e7;background:#fff}
+.chat-form input{flex:1;min-width:0;border:1px solid #ead6df;border-radius:12px;padding:10px;outline-color:#bd8298;font-size:13px}
+.chat-form button{border:0;border-radius:11px;background:#98677a;color:white;padding:0 14px;font-weight:800}
+.chat-result{margin-top:7px;padding:8px 10px;background:#fff;border:1px solid #ead6df;border-radius:11px;font-size:12px}
+.chat-result button{border:0;background:#f8e5eb;color:#98677a;border-radius:8px;padding:6px 9px;font-weight:800;margin-top:6px}
+@media(max-width:560px){.chat-launcher{right:14px;bottom:14px}.chat-panel{right:14px;bottom:76px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="shell nav">
+  <button class="brand" onclick="showHome()" aria-label="Kembali ke beranda"><span class="brand-mark">🎓</span><span>Kampusin<span style="color:#b77d95">.</span></span></button>
+  <nav class="navlinks">
+   <button class="active" onclick="showHome()">Beranda</button>
+   <button onclick="showCategory('makan')">Tempat Makan</button>
+   <button onclick="showCategory('kos')">Kos</button>
+   <button onclick="showCategory('fotokopi')">Fotokopi</button>
+   <button onclick="showCategory('print')">Print</button>
+   <button onclick="showCategory('laundry')">Laundry</button>
+  </nav>
+  <button class="nav-cta" onclick="document.getElementById('jelajah').scrollIntoView({behavior:'smooth'})">Jelajahi ↗</button>
+ </div>
+</header>
+<main id="homeView">
+ <section class="hero">
+  <div class="shell">
+   <div class="hero-wrap">
+    <div>
+     <span class="eyebrow">📍 KHUSUS KOTA PALU, SULAWESI TENGAH</span>
+     <h1>Cari lalapan favoritmu, <span>dekat kampus Palu.</span></h1>
+     <p>Temukan lalapan dan kebutuhan mahasiswa di sekitar kampus Kota Palu. Praktis, jelas, dan mudah dijelajahi.</p>
+     <div class="searchbar"><input id="searchInput" type="search" placeholder="Cari nama tempat atau alamat..." oninput="renderCards()" onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaces();}"><button onclick="searchPlaces()">Cari</button></div>
+    </div>
+    <div class="hero-art"><div class="hero-circle">🧑‍🎓</div><div class="float-tag tag-one">🥗 Cari lalapan</div><div class="float-tag tag-two">🧺 Urusan harian beres</div></div>
+   </div>
+  </div>
+ </section>
+ <section class="section shell">
+  <div class="section-head"><div><h2>Jelajahi kategori</h2><p>Pilih kebutuhanmu untuk melihat daftar tempat.</p></div></div>
+  <div class="category-grid" id="categoryGrid"></div>
+ </section>
+ <section class="section shell" id="jelajah">
+  <div class="section-head"><div><h2 id="listTitle">Tempat pilihan di Palu</h2><p id="listSubtitle">Temukan tempat yang kamu butuhkan hari ini.</p></div><button class="text-link" onclick="resetFilters()">Lihat semua ↗</button></div>
+  <div class="toolbar" id="filterBar"></div>
+  <p id="searchStatus" role="status" aria-live="polite" style="margin:0 0 14px;color:#707786;font-size:13px"></p>
+   <div class="cards" id="placeCards"></div>
+  <div class="empty" id="emptyState"><div style="font-size:38px">🔎</div><b>Tempat belum ditemukan</b><p>Coba kata kunci atau kategori yang berbeda.</p></div>
+ </section>
+ <section class="shell">
+  <div class="info-strip"><div><h3>Kenali lokasi sebelum berkunjung</h3><p>Gunakan tombol peta untuk melihat arah. Untuk harga, kamar kosong, dan jam operasional, hubungi tempat terkait terlebih dahulu.</p></div><a href="https://www.google.com/maps/search/?api=1&query=Kota+Palu+Sulawesi+Tengah" target="_blank" rel="noopener">Lihat peta Palu ↗</a></div>
+ </section>
+</main>
+<section class="detail-view" id="detailView">
+ <div class="shell">
+  <div class="detail-top"><button class="back-btn" onclick="backToList()">← Kembali ke daftar</button><span style="font-size:12px;color:#8a8f99;font-weight:700">KAMPUSIN / DETAIL TEMPAT</span></div>
+  <div class="detail-layout" id="detailContent"></div>
+ </div>
+</section>
+
+<button class="chat-launcher" onclick="toggleChat()" aria-label="Buka chatbot Kampusin">💬 Tanya Kampusin</button>
+<section class="chat-panel" id="chatPanel" aria-label="Chatbot Kampusin">
+ <div class="chat-head"><div><strong>🤖 Asisten Kampusin</strong><small>Rekomendasi tempat di Kota Palu</small></div><button class="chat-close" onclick="toggleChat()">✕</button></div>
+ <div class="chat-messages" id="chatMessages"><div class="chat-bubble bot">Halo! 👋 Saya bisa bantu merekomendasikan tempat makan murah, lalapan dekat kampus, kos, fotokopi, print, dan laundry di Palu. Coba tanya: “Tempat makan murah dekat Untad di mana?”</div></div>
+ <div class="chat-suggestions">
+  <button onclick="quickChat('Tempat makan murah dekat Untad')">Makan murah dekat Untad</button>
+  <button onclick="quickChat('Rekomendasi lalapan')">Rekomendasi lalapan</button>
+  <button onclick="quickChat('Tempat fotokopi dekat kampus')">Fotokopi dekat kampus</button>
+ </div>
+ <form class="chat-form" onsubmit="sendChat(event)"><input id="chatInput" placeholder="Tulis pertanyaanmu..." autocomplete="off"><button type="submit">Kirim</button></form>
+</section>
+
+<footer><div class="shell footer-row"><span><b style="color:#594653">Kampusin.</b> — Teman Mahasiswa Palu</span><span>Direktori informasi lokal • Kota Palu, Sulawesi Tengah</span><span>© 2026 Kampusin</span></div></footer>
+<script>
+const categories=[
+ {id:'makan',name:'Tempat Makan',icon:'🍜',sub:'Warung & restoran'},
+ {id:'kos',name:'Kos',icon:'🏠',sub:'Hunian mahasiswa'},
+ {id:'fotokopi',name:'Fotokopi',icon:'📄',sub:'Copy & dokumen'},
+ {id:'print',name:'Digital Printing',icon:'🖨️',sub:'Cetak & desain'},
+ {id:'laundry',name:'Laundry',icon:'🧺',sub:'Cuci & setrika'}
+];
+const places=[
+ {id:1,cat:'makan',name:'Warung Mas Yono Lamongan',address:'Tondo, Kecamatan Mantikulore, Kota Palu, Sulawesi Tengah 94111',price:'Menu terpublikasi: Rp14.500–Rp38.250; nasi ayam goreng Rp26.250; nasi tahu/tempe Rp19.500',hours:'Tercatat buka 24 jam; konfirmasi sebelum berkunjung',phone:'0819-3844-0890',emoji:'🍗',desc:'Warung lalapan bergaya Lamongan di kawasan Tondo, dekat Universitas Tadulako. Daftar menu publik mencantumkan nasi tahu/tempe Rp19.500, nasi ayam goreng Rp26.250, nasi ayam bakar Rp28.750, dan paket ikan sekitar Rp34.500–Rp38.250. Harga dapat berubah; cek kembali sebelum memesan.',maps:'Warung Mas Yono Lamongan Tondo Palu'},
+ {id:2,cat:'makan',name:'Warung Lalapan Lamongan',address:'Jl. RE Martadinata, samping MOUZA, Tondo, Kecamatan Mantikulore, Kota Palu, Sulawesi Tengah 94111',price:'Harga perlu dikonfirmasi',hours:'Jam operasional belum terverifikasi',phone:'Belum tersedia',emoji:'🌶️',desc:'Warung lalapan di kawasan Tondo, sekitar lingkungan kampus Universitas Tadulako. Detail menu, jam buka, dan harga belum tersedia secara konsisten di listing publik.',maps:'Warung Lalapan Lamongan samping MOUZA Jl RE Martadinata Tondo Palu'},
+ {id:3,cat:'makan',name:'LALAPAN MAS EL',address:'Tondo, Kecamatan Mantikulore, Kota Palu, Sulawesi Tengah 94148',price:'Harga perlu dikonfirmasi',hours:'Tercatat 12.00–01.00 pada beberapa hari; cek listing terbaru',phone:'Belum tersedia',emoji:'🍚',desc:'Warung lalapan lokal di Tondo, kawasan yang dekat dengan Universitas Tadulako. Informasi menu dan tarif belum dipublikasikan secara lengkap.',maps:'Lalapan Mas El Tondo Palu'},
+ {id:4,cat:'makan',name:'Warung Lalapan Cabe Ijo',address:'Jl. Patimura, Lolu Utara, Kecamatan Palu Selatan, Kota Palu, Sulawesi Tengah 94111',price:'Harga perlu dikonfirmasi',hours:'Jam operasional belum tersedia',phone:'Belum tersedia',emoji:'🥬',desc:'Warung makan lokal dengan identitas lalapan dan sambal cabe ijo. Berada di kawasan Lolu Utara; detail menu dan jam buka perlu dikonfirmasi langsung.',maps:'Warung Lalapan Cabe Ijo Jl Patimura Palu'},
+ {id:5,cat:'makan',name:'Sambal Lalap Restaurant',address:'Jl. Sam Ratulangi No.49, Besusu Barat, Kecamatan Palu Timur, Kota Palu, Sulawesi Tengah 94118',price:'Menu terpublikasi: Rp2.200–Rp51.700; paket nasi mulai Rp22.000',hours:'Setiap hari 08.00–22.00 (listing peta)',phone:'(0451) 4012470',emoji:'🍗',desc:'Restoran kasual di Jl. Sam Ratulangi dengan pilihan ayam, ikan, seafood, nasi, sambal, dan lalapan. Daftar menu publik mencantumkan paket nasi mulai Rp22.000, paket ayam/lele sekitar Rp25.300–Rp31.900, serta paket kakap hingga Rp51.700. Harga dapat berbeda antara dine-in dan aplikasi.',maps:'Sambal Lalap Restaurant Jl Sam Ratulangi 49 Palu'},
+ {id:6,cat:'makan',name:'WR. LALAPAN 83',address:'Jl. Hang Tuah, Talise, Kecamatan Palu Timur, Kota Palu, Sulawesi Tengah 94118',price:'Harga perlu dikonfirmasi',hours:'Setiap hari 08.30–01.30 (listing peta)',phone:'Belum tersedia',emoji:'🥗',desc:'Warung lalapan di kawasan Talise. Ulasan publik menyinggung menu lalapan ayam dan sambal. Cocok sebagai pilihan makan di area Talise.',maps:'WR Lalapan 83 Jl Hang Tuah Talise Palu'},
+ {id:7,cat:'makan',name:'Warung lalapan mas Iqbal Lamongan',address:'Jl. Maluku, Lolu Selatan, Kecamatan Palu Selatan, Kota Palu, Sulawesi Tengah 94111',price:'Harga perlu dikonfirmasi',hours:'Jam operasional belum tersedia',phone:'0822-9125-6651',emoji:'🌿',desc:'Warung lalapan bergaya Lamongan di Lolu Selatan. Informasi ulasan publik menonjolkan sambal dan lalapan, termasuk kemangi.',maps:'Warung Lalapan Mas Iqbal Lamongan Jl Maluku Palu'},
+ {id:8,cat:'makan',name:'Lalapan Bu Idha Cabang Siranindi',address:'Jl. Siranindi, Siranindi, Kecamatan Palu Barat, Kota Palu, Sulawesi Tengah 94111',price:'Harga perlu dikonfirmasi',hours:'Setiap hari 09.00–23.00 (listing peta)',phone:'0823-4624-9979',emoji:'🍽️',desc:'Warung lalapan bergaya rumahan di kawasan Siranindi, Palu Barat. Ulasan publik menyebut lalapannya enak; harga dan menu terkini perlu dicek langsung.',maps:'Lalapan Bu Idha Cabang Siranindi Palu'},
+ {id:9,cat:'makan',name:'SARI LAUT MAS UDIN',address:'Lorong Bhakti Baru 91, Besusu Timur, Kecamatan Palu Timur, Kota Palu, Sulawesi Tengah 94118',price:'Harga perlu dikonfirmasi',hours:'Jam operasional belum tersedia',phone:'Belum tersedia',emoji:'🐟',desc:'Warung seafood lokal di Besusu Timur yang juga disebut pelanggan sebagai pilihan lalapan. Ulasan publik menyoroti kombinasi rasa, porsi, dan harga.',maps:'Sari Laut Mas Udin Besusu Timur Palu'},
+ {id:10,cat:'makan',name:'Seafood Sambel Doer',address:'Jl. Moh. Hatta No.45, Lolu Utara, Kecamatan Palu Timur, Kota Palu, Sulawesi Tengah 94235',price:'Harga perlu dikonfirmasi',hours:'Setiap hari sekitar 18.00–23.00 (listing peta)',phone:'Belum tersedia',emoji:'🦐',desc:'Tempat makan seafood dengan gaya sajian sambal dan lalapan di kawasan Lolu Utara. Ulasan publik menonjolkan sambalnya yang pedas, manis, dan gurih.',maps:'Seafood Sambel Doer Jl Moh Hatta 45 Palu'},
+ {id:11,cat:'makan',name:'Warung Lalapan Kenzie',address:'Jl. Jati No.22b, Nunu, Kecamatan Palu Barat, Kota Palu, Sulawesi Tengah 94111',price:'Harga perlu dikonfirmasi',hours:'Setiap hari 11.00–00.00 (listing peta)',phone:'0822-3766-8778',emoji:'🍗',desc:'Warung lalapan di kawasan Nunu, Palu Barat. Informasi ulasan publik menyebut ayam goreng dan kremesan sebagai hal yang disukai pelanggan.',maps:'Warung Lalapan Kenzie Jl Jati Nunu Palu'},
+ {id:12,cat:'makan',name:'WARUNG LALAPAN',address:'Jl. Sis Aljufri, Siranindi, Kecamatan Palu Barat, Kota Palu, Sulawesi Tengah 94111',price:'Harga perlu dikonfirmasi',hours:'Jam operasional belum tersedia',phone:'Belum tersedia',emoji:'🥒',desc:'Listing warung makan dengan nama Warung Lalapan di kawasan Siranindi, Palu Barat. Menu spesifik, harga, dan jam operasional belum tersedia secara publik.',maps:'Warung Lalapan Jl Sis Aljufri Siranindi Palu'},
+ {id:13,cat:'makan',name:'Warung Lalapan 14',address:'Lorong Mercuri, Lolu Selatan, Kecamatan Palu Selatan, Kota Palu, Sulawesi Tengah 94111',price:'Harga perlu dikonfirmasi',hours:'Jam operasional belum tersedia',phone:'Belum tersedia',emoji:'🍛',desc:'Warung lalapan lokal di kawasan Lolu Selatan. Informasi publik masih terbatas, sehingga disarankan mengecek lokasi dan ketersediaan menu sebelum datang.',maps:'Warung Lalapan 14 Lorong Mercuri Lolu Selatan Palu'},
+ {id:14,cat:'kos',name:'Kos UNTAD — Dekat Kampus',address:'Jl. Soekarno Hatta, Tondo, Kec. Mantikulore, Kota Palu, Sulawesi Tengah 94148',price:'Tanyakan harga sewa',hours:'Hubungi pengelola',phone:'0822-9141-3704',emoji:'🏡',desc:'Pilihan kos di kawasan Tondo yang dekat dengan lingkungan Universitas Tadulako. Tanyakan fasilitas, biaya tambahan, dan ketersediaan kamar kepada pengelola.',maps:'Kos UNTAD Dekat Kampus Tondo Palu'},
+ {id:15,cat:'kos',name:'Kos Tadulako',address:'Jl. Tugu Perdamaian, Tondo, Kec. Palu Timur, Kota Palu, Sulawesi Tengah 94111',price:'Tanyakan harga sewa',hours:'Hubungi pengelola',phone:'0852-5555-6882',emoji:'🏠',desc:'Kos di kawasan Tondo. Informasi publik menyebut lingkungan yang rapi, bersih, dan nyaman. Konfirmasi fasilitas dan kamar kosong secara langsung.',maps:'Kos Tadulako Tondo Palu'},
+ {id:16,cat:'kos',name:'Kost Millenia',address:'Tondo, Kec. Mantikulore, Kota Palu, Sulawesi Tengah 94111',price:'Tanyakan harga sewa',hours:'Hubungi pengelola',phone:'0813-4495-6292',emoji:'🛏️',desc:'Rumah kos di kawasan Tondo. Ulasan publik menyebut suasana nyaman dan adanya rooftop. Tanyakan detail fasilitas serta biaya sewa terbaru.',maps:'Kost Millenia Tondo Palu'},
+ {id:17,cat:'kos',name:'KOS DINDA',address:'Jl. Pendidikan, Tondo, Kec. Palu Timur, Kota Palu, Sulawesi Tengah 94148',price:'Tanyakan harga sewa',hours:'Hubungi pengelola',phone:'0822-5909-4926',emoji:'🪴',desc:'Kos di sekitar kawasan kampus Tondo. Hubungi pengelola untuk informasi kamar, fasilitas, aturan, dan biaya bulanan.',maps:'Kos Dinda Jalan Pendidikan Tondo Palu'},
+ {id:18,cat:'kos',name:'KOST BUNDARAN 77 UNTAD (Putri)',address:'Jl. Pendidikan, Tondo, Kec. Mantikulore, Kota Palu, Sulawesi Tengah 94148',price:'Tanyakan harga sewa',hours:'Hubungi pengelola',phone:'0813-4119-1888',emoji:'🌷',desc:'Kos khusus putri di kawasan Tondo. Informasi publik menyebut fasilitas seperti musala dan akses kebutuhan harian di sekitar lokasi. Pastikan fasilitas dan ketersediaan kamar.',maps:'Kost Bundaran 77 UNTAD Palu'},
+ {id:19,cat:'kos',name:'Kost Kurnia Ilmu',address:'Perumahan Dosen UNTAD No.2 Blok A6, Tondo, Kec. Mantikulore, Kota Palu, Sulawesi Tengah 94148',price:'Tanyakan harga sewa',hours:'Hubungi pengelola',phone:'0821-8560-4353',emoji:'📚',desc:'Kos di area Perumahan Dosen UNTAD, Tondo. Lokasinya dekat kawasan kampus. Hubungi pengelola untuk mengecek fasilitas dan ketersediaan.',maps:'Kost Kurnia Ilmu Palu'},
+ {id:20,cat:'fotokopi',name:'Fotocopy Cikditiro',address:'Jl. Cik Ditiro No.42, Besusu Tengah, Kec. Palu Timur, Kota Palu, Sulawesi Tengah 94118',price:'Tanyakan tarif per lembar',hours:'Senin–Sabtu 08.30–21.30; Minggu 12.00–21.30',phone:'0822-5940-0097',emoji:'📄',desc:'Melayani kebutuhan fotokopi dan layanan dokumen. Tanyakan langsung ketersediaan print, jilid, laminating, atau alat tulis.',maps:'Fotocopy Cikditiro Palu'},
+ {id:21,cat:'fotokopi',name:'As’syaff Foto Copy Tondo',address:'Jl. Pendidikan, Tondo, Kec. Mantikulore, Kota Palu, Sulawesi Tengah 94148',price:'Tanyakan tarif per lembar',hours:'Senin–Sabtu 07.00–17.00; Minggu 09.00–17.00',phone:'0823-9597-7973',emoji:'📑',desc:'Tempat fotokopi di kawasan Tondo. Hubungi atau kunjungi untuk memastikan layanan dokumen dan tarif terbaru.',maps:'Assyaff Foto Copy Tondo Palu'},
+ {id:22,cat:'fotokopi',name:'SAWITTO Foto Copy',address:'Jl. RE Martadinata, Kota Palu, Sulawesi Tengah',price:'Tanyakan tarif per lembar',hours:'Jam operasional belum terverifikasi',phone:'0812-4277-7109',emoji:'🗂️',desc:'Tempat fotokopi dan kebutuhan dokumen. Informasi publik menyebut layanan fotokopi, print, scan, jilid, dan perlengkapan ATK. Konfirmasi layanan sebelum datang.',maps:'SAWITTO Foto Copy Palu'},
+ {id:23,cat:'fotokopi',name:'Toko King’s Fotocopy',address:'Jl. Gajah Mada No.144/5, Kota Palu, Sulawesi Tengah',price:'Tanyakan tarif per lembar',hours:'Jam operasional belum tersedia',phone:'Belum tersedia',emoji:'📚',desc:'Layanan yang tercantum meliputi fotokopi, print, scan, jilid, laminating, dan alat tulis kantor. Pastikan jam buka melalui peta sebelum berkunjung.',maps:'Toko Kings Fotocopy Palu'},
+ {id:24,cat:'fotokopi',name:'Samudera Fotocopy',address:'Ruko Mandiri Madani Blok B No.5, Mamboro, Kota Palu, Sulawesi Tengah 94118',price:'Tanyakan tarif per lembar',hours:'Jam operasional belum tersedia',phone:'(0451) 4133936',emoji:'📃',desc:'Tempat fotokopi yang juga tercatat menyediakan layanan jilid, print, scan, laminating, dan perlengkapan ATK.',maps:'Samudera Fotocopy Mamboro Palu'},
+ {id:25,cat:'print',name:'RIO Digital Printing',address:'Jl. Tadulako No.18, Besusu Tengah, Kec. Palu Timur, Kota Palu, Sulawesi Tengah 94118',price:'Tanyakan harga sesuai ukuran dan bahan',hours:'Senin 09.00–21.00; hari lain umumnya 08.00–21.00',phone:'0811-4548-080',emoji:'🖨️',desc:'Digital printing untuk kebutuhan dokumen dan materi promosi. Informasi layanan publik mencakup stiker, poster, undangan, banner, dan merchandise.',maps:'RIO Digital Printing Palu'},
+ {id:26,cat:'print',name:'PLANO Digital Printing',address:'Jl. Wolter Monginsidi No.143, Lolu Selatan, Kec. Palu Selatan, Kota Palu, Sulawesi Tengah 94111',price:'Tanyakan harga sesuai pesanan',hours:'Senin–Sabtu 08.30–21.00',phone:'0812-4205-0060',emoji:'🎨',desc:'Layanan digital printing dan studio foto/portrait. Cocok untuk kebutuhan cetak dokumen dan materi visual. Konfirmasi jenis cetak serta biaya finishing.',maps:'PLANO Digital Printing Palu'},
+ {id:27,cat:'print',name:'Cek Printing',address:'Jl. Gatot Subroto No.10, Besusu Tengah, Kec. Palu Timur, Kota Palu, Sulawesi Tengah 94111',price:'Tanyakan harga sesuai pesanan',hours:'Senin 10.00–23.00; Selasa–Jumat 10.00–22.30; Sabtu 10.00–23.00; Minggu 14.30–22.00',phone:'0856-5721-2019',emoji:'🖨️',desc:'Tempat print/percetakan di Besusu Tengah. Hubungi untuk menanyakan jenis layanan, ukuran, bahan, dan estimasi pengerjaan.',maps:'Cek Printing Palu'},
+ {id:28,cat:'print',name:'DSP ID — Dyra Service Printing',address:'Jl. Untad I, Tondo, Kec. Mantikulore, Kota Palu, Sulawesi Tengah 94118',price:'Tanyakan harga sesuai pesanan',hours:'Senin–Jumat 09.00–20.00; Sabtu 09.00–19.00',phone:'0822-4708-8685',emoji:'🧾',desc:'Digital printing dan advertising di kawasan Tondo. Dapat ditanyakan untuk kebutuhan cetak dan materi promosi.',maps:'DSP ID Dyra Service Printing Palu'},
+ {id:29,cat:'print',name:'Dian Printing',address:'Jl. Jenderal Basuki Rahmat No.63, Tatura Selatan, Kec. Palu Selatan, Kota Palu, Sulawesi Tengah 94121',price:'Tanyakan harga sesuai pesanan',hours:'Senin–Sabtu 09.00–21.00',phone:'0821-8822-6206',emoji:'🖼️',desc:'Jasa print dan digital printing di kawasan Tatura Selatan. Konfirmasi jenis cetakan, ukuran, dan tarif sebelum memesan.',maps:'Dian Printing Palu'},
+ {id:30,cat:'laundry',name:'QnC Laundry Palu',address:'Jl. DR. Suharso No.71C, Besusu Barat, Kec. Palu Timur, Kota Palu, Sulawesi Tengah 94111',price:'Tanyakan tarif kiloan/satuan',hours:'Senin–Jumat 08.00–21.00; Sabtu–Minggu 08.00–17.00',phone:'0822-2599-9165',emoji:'🧺',desc:'Layanan laundry kiloan dan satuan. Informasi publik juga menyebut opsi express dan antar-jemput. Konfirmasi cakupan layanan serta tarif terbaru.',maps:'QnC Laundry Palu'},
+ {id:31,cat:'laundry',name:'La Laundry Express Palu',address:'Depan Bank BNI, Jl. Emmy Saelan, Tatura Selatan, Kec. Palu Selatan, Kota Palu, Sulawesi Tengah 94111',price:'Tanyakan tarif kiloan/satuan',hours:'Senin–Sabtu 07.00–21.00; Minggu 08.00–21.00',phone:'0852-1043-8137',emoji:'🫧',desc:'Laundry dan dry cleaning di kawasan Tatura Selatan. Informasi publik menyebut layanan express dan laundry kiloan/satuan.',maps:'La Laundry Express Palu'},
+ {id:32,cat:'laundry',name:'Bintang Laundry',address:'Jl. Pemuda No.9–15, Besusu Tengah, Kec. Palu Timur, Kota Palu, Sulawesi Tengah 94111',price:'Tanyakan tarif kiloan',hours:'Setiap hari 08.00–21.00',phone:'0822-9117-3438',emoji:'👕',desc:'Laundry harian di kawasan Besusu Tengah. Layanan yang sering dicari adalah cuci dan setrika pakaian. Tanyakan metode penimbangan dan estimasi selesai.',maps:'Bintang Laundry Palu'},
+ {id:33,cat:'laundry',name:'Trees Clean Laundry',address:'Jl. Tombolotutu No.9B, Talise, Kec. Mantikulore, Kota Palu, Sulawesi Tengah 94118',price:'Tanyakan tarif kiloan',hours:'Setiap hari 08.00–21.00',phone:'Belum tersedia',emoji:'🌿',desc:'Layanan laundry di kawasan Talise. Hubungi atau kunjungi untuk menanyakan paket, tarif, dan waktu pengerjaan.',maps:'Trees Clean Laundry Palu'},
+ {id:34,cat:'laundry',name:'RAZKA Laundry',address:'Samping Prodia, Jl. S. Parman No.19, Besusu Tengah, Kec. Palu Timur, Kota Palu, Sulawesi Tengah 94111',price:'Tanyakan tarif kiloan',hours:'Setiap hari 07.00–22.00',phone:'Belum tersedia',emoji:'🧼',desc:'Tempat laundry di kawasan S. Parman. Tanyakan pilihan layanan, tarif, dan waktu penyelesaian langsung ke pengelola.',maps:'Razka Laundry Palu'},
+ {id:35,cat:'laundry',name:'ZONA LAUNDRY',address:'Jl. Towua, Birobuli Selatan, Kec. Palu Selatan, Kota Palu, Sulawesi Tengah 94235',price:'Tanyakan tarif kiloan',hours:'Setiap hari 08.00–23.00',phone:'Belum tersedia',emoji:'🧺',desc:'Laundry di kawasan Birobuli Selatan. Informasi publik mencantumkan jam layanan hingga malam. Konfirmasi tarif dan layanan antar-jemput.',maps:'Zona Laundry Palu'},
+ {id:36,cat:'laundry',name:'Beyza Laundry Palu',address:'Jl. Lagarutu, Lrg. Dengello No.2, Tanamodindi, Kec. Mantikulore, Kota Palu, Sulawesi Tengah 94111',price:'Tanyakan tarif kiloan',hours:'Setiap hari 08.00–23.30',phone:'Belum tersedia',emoji:'🫧',desc:'Laundry di area Tanamodindi. Hubungi tempat untuk memastikan tarif, jenis layanan, dan jam operasional terbaru.',maps:'Beyza Laundry Palu'}
+];
+let activeCategory='all', previousCategory='all';
+function categoryName(id){return categories.find(c=>c.id===id)?.name||'Semua'}
+function renderCategories(){
+ document.getElementById('categoryGrid').innerHTML=categories.map(c=>`<button class="category-card" onclick="showCategory('${c.id}')"><span class="category-icon">${c.icon}</span><strong>${c.name}</strong><small>${c.sub}</small></button>`).join('');
+ document.getElementById('filterBar').innerHTML=[{id:'all',name:'Semua tempat'},...categories].map(c=>`<button class="filter ${activeCategory===c.id?'active':''}" onclick="setCategory('${c.id}')">${c.name}</button>`).join('');
+}
+function setCategory(id){activeCategory=id;renderCategories();document.getElementById('listTitle').textContent=id==='all'?'Tempat pilihan di Palu':categoryName(id)+' di Palu';document.getElementById('listSubtitle').textContent=id==='all'?'Temukan tempat yang kamu butuhkan hari ini.':'Daftar '+categoryName(id).toLowerCase()+' di Kota Palu, Sulawesi Tengah.';renderCards()}
+function showCategory(id){showHome();setCategory(id);document.getElementById('jelajah').scrollIntoView({behavior:'smooth'})}
+function resetFilters(){document.getElementById('searchInput').value='';setCategory('all');document.getElementById('jelajah').scrollIntoView({behavior:'smooth'});}
+function normalizeSearch(value){
+  return String(value || '')
+    .toLocaleLowerCase('id')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9\s]/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function searchPlaces(){
+  renderCards();
+  document.getElementById('jelajah').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderCards(){
+  const input=document.getElementById('searchInput');
+  const q=normalizeSearch(input ? input.value : '');
+  const aliases={
+    makan:'tempat makan kuliner restoran warung makanan',
+    kos:'kost indekos kontrakan hunian',
+    fotokopi:'fotocopy foto copy copy salin dokumen',
+    print:'printing percetakan cetak printer',
+    laundry:'cuci setrika pakaian'
+  };
+  const tokens=q ? q.split(' ').filter(Boolean) : [];
+  const found=places.filter(p=>{
+    if(activeCategory!=='all' && p.cat!==activeCategory) return false;
+    const searchable=normalizeSearch([
+      p.name,p.address,p.desc,p.price,p.hours,p.phone,p.maps,
+      categoryName(p.cat),aliases[p.cat] || ''
+    ].join(' '));
+    return tokens.every(token=>searchable.includes(token));
+  });
+
+  const cards=document.getElementById('placeCards');
+  const empty=document.getElementById('emptyState');
+  const status=document.getElementById('searchStatus');
+
+  cards.innerHTML=found.map(p=>`
+    <article class="place-card" onclick="openDetail(${p.id})" tabindex="0"
+      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetail(${p.id})}"
+      aria-label="Lihat detail ${p.name}">
+      <div class="place-image">
+        <span class="place-emoji">${p.emoji}</span>
+        <span class="place-label">${categoryName(p.cat)}</span>
+      </div>
+      <div class="place-body">
+        <h3>${p.name}</h3>
+        <div class="place-address">📍 ${p.address}</div>
+        <div class="place-meta">
+          <span class="price">${p.price}</span>
+          <button class="open-detail" onclick="event.stopPropagation();openDetail(${p.id})">Lihat detail →</button>
+        </div>
+      </div>
+    </article>`).join('');
+
+  empty.style.display=found.length ? 'none' : 'block';
+  if(status){
+    status.textContent = q
+      ? `${found.length} hasil ditemukan untuk "${input.value.trim()}".`
+      : `${found.length} tempat tersedia${activeCategory==='all'?' di semua kategori':` dalam kategori ${categoryName(activeCategory)}`}.`;
+  }
+  if(!found.length){
+    empty.innerHTML=`<div style="font-size:38px">🔎</div><b>Tempat belum ditemukan</b>
+      <p>Coba kata kunci lain, misalnya nama tempat, wilayah, atau kategori.</p>
+      <button class="open-detail" onclick="resetFilters()">Hapus pencarian dan tampilkan semua</button>`;
+  }
+}
+function openDetail(id){
+ const p=places.find(x=>x.id===id);if(!p)return;previousCategory=activeCategory;
+ const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.maps+' Kota Palu Sulawesi Tengah');
+ const phone=p.phone&&p.phone!=='Belum tersedia'?`<a class="action-btn secondary" href="tel:${p.phone.replace(/[^0-9+]/g,'')}">☎ Hubungi</a>`:'';
+ document.getElementById('detailContent').innerHTML=`<div class="detail-photo"><span class="place-emoji">${p.emoji}</span></div><div class="detail-content"><span class="detail-category">${categoryName(p.cat)}</span><h1>${p.name}</h1><p class="detail-desc">${p.desc}</p><div class="detail-list"><div class="detail-row"><b>📍 Alamat</b><span>${p.address}</span></div><div class="detail-row"><b>💰 Harga</b><span>${p.price}</span></div><div class="detail-row"><b>🕒 Jam buka</b><span>${p.hours}</span></div><div class="detail-row"><b>☎ Kontak</b><span>${p.phone}</span></div></div><div class="detail-actions"><a class="action-btn" href="${map}" target="_blank" rel="noopener">Buka Google Maps ↗</a>${phone}<button class="action-btn secondary" onclick="backToList()">Kembali ke daftar</button></div><div class="notice">Catatan: Informasi dirangkum dari sumber publik dan dapat berubah. Harga, jam buka, fasilitas, dan ketersediaan kamar sebaiknya dikonfirmasi langsung kepada pengelola sebelum berkunjung atau melakukan pembayaran.</div></div>`;
+ document.getElementById('homeView').style.display='none';document.getElementById('detailView').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToList(){document.getElementById('detailView').style.display='none';document.getElementById('homeView').style.display='block';activeCategory=previousCategory;renderCategories();renderCards();window.scrollTo({top:0,behavior:'smooth'})}
+function showHome(){document.getElementById('detailView').style.display='none';document.getElementById('homeView').style.display='block';}
+renderCategories();renderCards();
+
+function toggleChat(){document.getElementById('chatPanel').classList.toggle('open');}
+function addChatMessage(text,who='bot',htmlContent=''){
+ const box=document.getElementById('chatMessages');
+ const item=document.createElement('div');item.className='chat-bubble '+who;
+ if(htmlContent){item.innerHTML=text+htmlContent;}else{item.textContent=text;}
+ box.appendChild(item);box.scrollTop=box.scrollHeight;
+}
+function quickChat(text){document.getElementById('chatInput').value=text;document.getElementById('chatPanel').classList.add('open');sendChat();}
+function sendChat(event){
+ if(event)event.preventDefault();
+ const input=document.getElementById('chatInput');const question=input.value.trim();if(!question)return;
+ input.value='';addChatMessage(question,'user');respondToChat(question);
+}
+function respondToChat(question){
+ const q=normalizeSearch(question);
+ const has=(words)=>words.some(w=>q.includes(w));
+ const cheap=has(['murah','hemat','terjangkau','irit','budget','mahasiswa','harga rendah','ekonomis']);
+ const nearUntad=has(['untad','tadulako','tondo','sekitar kampus','dekat kampus','kampus tadulako']);
+ const nearTalise=has(['talise']);
+ const nearWest=has(['palu barat','siranindi','nunu']);
+ const nearSouth=has(['palu selatan','lolu']);
+ const askFood=has(['makan','kuliner','lalap','warung','restoran','ayam','ikan','seafood','sambal','nasi','tempat makan','masakan']) || cheap;
+ const catKos=has(['kos','kost','indekos']);
+ const catLaundry=has(['laundry','cuci','setrika']);
+ const catCopy=has(['fotokopi','fotocopy','foto copy']);
+ const catPrint=has(['print','printing','percetakan','cetak']);
+ let cat=null;
+ if(catKos)cat='kos';
+ else if(catLaundry)cat='laundry';
+ else if(catCopy)cat='fotokopi';
+ else if(catPrint)cat='print';
+ else if(askFood)cat='makan';
+ if(!cat){
+   addChatMessage('Bisa! Coba sebutkan kebutuhanmu, misalnya “tempat makan murah dekat Untad”, “lalapan di Tondo”, “kos putri”, “fotokopi”, atau “laundry dekat kampus”.');
+   return;
+ }
+ let results=places.filter(p=>p.cat===cat);
+ if(nearUntad)results=results.filter(p=>/tondo|mantikulore/i.test(p.address));
+ else if(nearTalise)results=results.filter(p=>/talise/i.test(p.address));
+ else if(nearWest)results=results.filter(p=>/palu barat|siranindi|nunu/i.test(p.address));
+ else if(nearSouth)results=results.filter(p=>/palu selatan|lolu/i.test(p.address));
+ // If the requested area has no entries, show the closest available directory matches rather than returning nothing.
+ if(!results.length)results=places.filter(p=>p.cat===cat);
+ if(cat==='makan'){
+   // Put casual warungs and lalapan first for budget-oriented questions.
+   results.sort((a,b)=>{
+     const score=p=>(/menu terpublikasi/i.test(p.price)?5:0)+(/warung|lalapan/i.test(p.name)?2:0)+(/tondo/i.test(p.address)?(nearUntad?4:0):0);
+     return score(b)-score(a);
+   });
+ }
+ results=results.slice(0,5);
+ const labels={makan:'tempat makan',kos:'kos',fotokopi:'tempat fotokopi',print:'tempat print',laundry:'laundry'};
+ let intro='';
+ if(cat==='makan'&&cheap){
+   intro='Ada pilihan makan hemat yang harga menunya berhasil ditemukan. Berikut rekomendasi di Palu beserta kisaran harga yang tercantum:';
+ }else if(cat==='makan'){
+   intro='Berikut rekomendasi '+(nearUntad?'tempat makan di sekitar Tondo/Universitas Tadulako':'tempat makan di Kota Palu')+' yang tersedia di Kampusin:';
+ }else{
+   intro='Berikut rekomendasi '+labels[cat]+' yang tersedia di direktori Kampusin:';
+ }
+ addChatMessage(intro);
+ results.forEach(p=>{
+   const wrap=document.createElement('div');wrap.className='chat-result';
+   const name=document.createElement('b');name.textContent=p.name;
+   const addr=document.createElement('div');addr.textContent='📍 '+p.address;
+   const price=document.createElement('div');price.textContent='💰 '+p.price;
+   const detail=document.createElement('button');detail.textContent='Lihat detail';detail.onclick=()=>{document.getElementById('chatPanel').classList.remove('open');openDetail(p.id);};
+   const map=document.createElement('button');map.textContent='Google Maps';map.style.marginLeft='6px';map.onclick=()=>window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.maps+' Kota Palu Sulawesi Tengah'),'_blank','noopener');
+   wrap.append(name,addr,price,detail,map);document.getElementById('chatMessages').appendChild(wrap);
+ });
+ if(cat==='makan'&&cheap){
+   addChatMessage('Catatan: harga yang ditampilkan berasal dari daftar menu publik yang ditemukan saat pembaruan website dan bisa berubah. Untuk warung lain yang belum memiliki daftar harga online yang dapat dipastikan, silakan konfirmasi langsung ke penjual.');
+ }
+ const box=document.getElementById('chatMessages');box.scrollTop=box.scrollHeight;
+}
+
+</script>
+</body>
+</html>
